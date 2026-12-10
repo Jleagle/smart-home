@@ -3,12 +3,6 @@
 mqtt:
   host: mosquitto
 
-genai:
-  gemini:
-    provider: gemini
-    api_key: '{FRIGATE_GENAI_KEY}'
-    model: gemini-3.5-flash-lite
-
 birdseye:
   enabled: false
   mode: motion
@@ -76,21 +70,6 @@ cameras:
         required_zones:
           - zone1
       detections:
-        required_zones:
-          - zone1
-    objects:
-      genai:
-        enabled: true
-        use_snapshot: true
-        prompt: >-
-          Describe the person in this image in one short sentence, at most 15
-          words. Start with the person and say what they are doing and
-          anything they are carrying. Mention clothing only when it is a
-          uniform, and name a company only if a logo, uniform or vehicle shows
-          it clearly. Describe the person only; leave out the image, the
-          camera, the lighting and the time of day. Plain text.
-        objects:
-          - person
         required_zones:
           - zone1
 
