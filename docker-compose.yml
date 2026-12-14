@@ -327,28 +327,6 @@ services:
       retries: 3
     logging: *default-logging
 
-  ntfy:
-    image: "binwiederhier/ntfy:latest"
-    container_name: "ntfy"
-    hostname: "ntfy"
-    restart: "unless-stopped"
-    command: "serve"
-    environment:
-      - "TZ=Europe/London"
-      - "NTFY_WEB_PUSH_PUBLIC_KEY=${NTFY_WEB_PUSH_PUBLIC_KEY}"
-      - "NTFY_WEB_PUSH_PRIVATE_KEY=${NTFY_WEB_PUSH_PRIVATE_KEY}"
-    volumes:
-      - "${HOME}/Ntfy/Cache:/var/cache/ntfy"
-      - "${HOME}/Ntfy/Data:/var/lib/ntfy"
-      - "./ntfy/server.yml:/etc/ntfy/server.yml:ro"
-    healthcheck:
-      test: [ "CMD-SHELL", "wget -q --tries=1 http://localhost:80/v1/health -O - | grep -Eo '\"healthy\"\\s*:\\s*true' || exit 1" ]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 10s
-    logging: *default-logging
-
   nzbdav:
     image: "ghcr.io/infinidysk/infinidysk:latest"
     container_name: "nzbdav"
