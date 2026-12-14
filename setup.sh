@@ -19,7 +19,6 @@ mkdir -p ~/Media/Television
 mkdir -p ~/Media/YouTube
 mkdir -p ~/Mosquitto/Data
 mkdir -p ~/Mosquitto/Log
-mkdir -p ~/MusicAssistant
 mkdir -p ~/NodeRed
 mkdir -p ~/NzbDav
 mkdir -p ~/NZBGet/Config

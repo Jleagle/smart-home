@@ -85,13 +85,6 @@ http:
         - "tinyauth"
       entryPoints:
         - "websecure"
-    musicassistant-route:
-      rule: "Host(`musicassistant.jimeagle.com`)"
-      service: "musicassistant-service"
-      middlewares:
-        - "tinyauth"
-      entryPoints:
-        - "websecure"
     nodered-route:
       rule: "Host(`nodered.jimeagle.com`)"
       service: "nodered-service"
@@ -217,10 +210,6 @@ http:
       loadBalancer:
         servers:
           - url: "http://kometa-ui:7171"
-    musicassistant-service:
-      loadBalancer:
-        servers:
-          - url: "http://192.168.0.7:8095"
     nodered-service:
       loadBalancer:
         servers:
