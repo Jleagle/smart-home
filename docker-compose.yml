@@ -304,25 +304,26 @@ services:
     logging: *default-logging
 
   nzbdav:
-    image: "ghcr.io/infinidysk/infinidysk:latest"
+    image: "ghcr.io/infinidysk/infinidysk-next:latest"
     container_name: "nzbdav"
     hostname: "nzbdav"
     restart: "unless-stopped"
     environment:
       - "PUID=1000"
       - "PGID=1000"
-      - "UPGRADE=0.6.0"
       - "TZ=Europe/London"
+      - "INFINIDYSK__MOUNT__EPOCH_TIMES=true"
     volumes:
       - "${HOME}/NzbDav:/config"
       - "${HOME}/Media:/media" # For finding broken media
       - "/mnt:/mnt:rshared"
-    healthcheck:
-      test: [ "CMD-SHELL", "curl -fsSL http://localhost:3000/healthz > /dev/null || exit 1" ]
-      interval: 30s
-      retries: 3
-      start_period: 60s
-      timeout: 5s
+      - "/sys/devices/virtual/bdi:/sys/devices/virtual/bdi:rw"
+    devices:
+      - "/dev/fuse:/dev/fuse"
+    cap_add:
+      - "SYS_ADMIN"
+    security_opt:
+      - "apparmor:unconfined"
 
   nzbget:
     image: "lscr.io/linuxserver/nzbget:latest"
