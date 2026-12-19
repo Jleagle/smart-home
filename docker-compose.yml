@@ -308,6 +308,7 @@ services:
     container_name: "nzbdav"
     hostname: "nzbdav"
     restart: "unless-stopped"
+    pid: "host"
     environment:
       - "PUID=1000"
       - "PGID=1000"
