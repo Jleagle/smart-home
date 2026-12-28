@@ -223,6 +223,30 @@ services:
     security_opt:
       - "apparmor:unconfined"
 
+  ipmaze:
+    image: "ghcr.io/amaze-labs/ipmaze:latest"
+    container_name: "ipmaze"
+    hostname: "ipmaze"
+    restart: "unless-stopped"
+    environment:
+      - "TZ=Europe/London"
+      - "SECRET_KEY=${IPMAZE_SECRET_KEY}"
+      - "COOKIE_SECURE=true"
+      - "FORWARDED_ALLOW_IPS=172.16.0.0/12,192.168.0.0/16,10.0.0.0/8,127.0.0.1"
+      - "PUBLIC_BASE_URL=https://ipmaze.jimeagle.com"
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - "ALL"
+    volumes:
+      - "${HOME}/IPMaze:/data"
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1:8000/health" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
   isponsorblocktv:
     image: "ghcr.io/dmunozv04/isponsorblocktv"
     container_name: "isponsorblocktv"
