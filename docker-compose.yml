@@ -199,6 +199,30 @@ services:
       retries: 3
     logging: *default-logging
 
+  infinidysk:
+    image: "ghcr.io/infinidysk/infinidysk-next:latest"
+    container_name: "infinidysk"
+    hostname: "infinidysk"
+    restart: "unless-stopped"
+    pid: "host"
+    environment:
+      - "PUID=1000"
+      - "PGID=1000"
+      - "TZ=Europe/London"
+      - "INFINIDYSK__MOUNT__DIR=/mnt/infinidysk"
+      - "INFINIDYSK__MOUNT__EPOCH_TIMES=true"
+    volumes:
+      - "${HOME}/InfiniDysk:/config"
+      - "${HOME}/Media:/media" # For finding broken media
+      - "/mnt:/mnt:rshared"
+      - "/sys/devices/virtual/bdi:/sys/devices/virtual/bdi:rw"
+    devices:
+      - "/dev/fuse:/dev/fuse"
+    cap_add:
+      - "SYS_ADMIN"
+    security_opt:
+      - "apparmor:unconfined"
+
   isponsorblocktv:
     image: "ghcr.io/dmunozv04/isponsorblocktv"
     container_name: "isponsorblocktv"
@@ -302,29 +326,6 @@ services:
       timeout: 10s
       retries: 3
     logging: *default-logging
-
-  nzbdav:
-    image: "ghcr.io/infinidysk/infinidysk-next:latest"
-    container_name: "nzbdav"
-    hostname: "nzbdav"
-    restart: "unless-stopped"
-    pid: "host"
-    environment:
-      - "PUID=1000"
-      - "PGID=1000"
-      - "TZ=Europe/London"
-      - "INFINIDYSK__MOUNT__EPOCH_TIMES=true"
-    volumes:
-      - "${HOME}/NzbDav:/config"
-      - "${HOME}/Media:/media" # For finding broken media
-      - "/mnt:/mnt:rshared"
-      - "/sys/devices/virtual/bdi:/sys/devices/virtual/bdi:rw"
-    devices:
-      - "/dev/fuse:/dev/fuse"
-    cap_add:
-      - "SYS_ADMIN"
-    security_opt:
-      - "apparmor:unconfined"
 
   nzbget:
     image: "lscr.io/linuxserver/nzbget:latest"

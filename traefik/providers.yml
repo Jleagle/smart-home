@@ -71,6 +71,13 @@ http:
       service: "hass-service"
       entryPoints:
         - "websecure"
+    infinidysk-route:
+      rule: "Host(`infinidysk.jimeagle.com`)"
+      service: "infinidysk-service"
+      middlewares:
+        - "tinyauth"
+      entryPoints:
+        - "websecure"
     kuma-route:
       rule: "Host(`kuma.jimeagle.com`)"
       service: "kuma-service"
@@ -88,13 +95,6 @@ http:
     nodered-route:
       rule: "Host(`nodered.jimeagle.com`)"
       service: "nodered-service"
-      middlewares:
-        - "tinyauth"
-      entryPoints:
-        - "websecure"
-    nzbdav-route:
-      rule: "Host(`nzbdav.jimeagle.com`)"
-      service: "nzbdav-service"
       middlewares:
         - "tinyauth"
       entryPoints:
@@ -202,6 +202,10 @@ http:
       loadBalancer:
         servers:
           - url: "http://192.168.0.7:8123"
+    infinidysk-service:
+      loadBalancer:
+        servers:
+          - url: "http://infinidysk:3000"
     kuma-service:
       loadBalancer:
         servers:
@@ -214,10 +218,6 @@ http:
       loadBalancer:
         servers:
           - url: "http://nodered:1880"
-    nzbdav-service:
-      loadBalancer:
-        servers:
-          - url: "http://nzbdav:3000"
     nzbget-service:
       loadBalancer:
         servers:

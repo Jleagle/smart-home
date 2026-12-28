@@ -8,6 +8,7 @@ mkdir -p ~/Blockbusterr
 mkdir -p ~/FluentBit/State
 mkdir -p ~/Frigate
 mkdir -p ~/Hass
+mkdir -p ~/InfiniDysk
 mkdir -p ~/ISponsorBlockTV
 mkdir -p ~/Kometa
 mkdir -p ~/KometaUI
@@ -20,7 +21,6 @@ mkdir -p ~/Media/YouTube
 mkdir -p ~/Mosquitto/Data
 mkdir -p ~/Mosquitto/Log
 mkdir -p ~/NodeRed
-mkdir -p ~/NzbDav
 mkdir -p ~/NZBGet/Config
 mkdir -p ~/NZBGet/Downloads
 mkdir -p ~/Overseerr
@@ -30,7 +30,6 @@ mkdir -p ~/Profilarr
 mkdir -p ~/Prowlarr
 mkdir -p ~/Pulse/Data
 mkdir -p ~/Radarr
-mkdir -p ~/Rclone/Cache
 mkdir -p ~/Redis/Data
 mkdir -p ~/Sonarr
 mkdir -p ~/Strava
