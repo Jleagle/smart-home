@@ -25,6 +25,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
+    logging: *default-logging
 
   autoheal:
     image: "willfarrell/autoheal:latest"
@@ -36,6 +37,7 @@ services:
       - "AUTOHEAL_INTERVAL=10"
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
+    logging: *default-logging
 
   bazarr:
     image: "lscr.io/linuxserver/bazarr:latest"
@@ -57,6 +59,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
+    logging: *default-logging
 
   beszel:
     image: "henrygd/beszel"
@@ -74,6 +77,7 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+    logging: *default-logging
 
   beszel-agent:
     image: "henrygd/beszel-agent"
@@ -93,6 +97,7 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+    logging: *default-logging
 
   blockbusterr:
     image: "ghcr.io/mahcks/blockbusterr:latest"
@@ -110,6 +115,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
+    logging: *default-logging
 
   fluent-bit:
     image: "fluent/fluent-bit:latest"
@@ -174,6 +180,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 15s
+    logging: *default-logging
 
   hass:
     image: "homeassistant/home-assistant:latest"
@@ -222,6 +229,7 @@ services:
       - "SYS_ADMIN"
     security_opt:
       - "apparmor:unconfined"
+    logging: *default-logging
 
   ipmaze:
     image: "ghcr.io/amaze-labs/ipmaze:latest"
@@ -246,6 +254,7 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+    logging: *default-logging
 
   isponsorblocktv:
     image: "ghcr.io/dmunozv04/isponsorblocktv"
@@ -263,6 +272,7 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+    logging: *default-logging
 
   kometa:
     image: "kometateam/kometa:latest"
@@ -275,6 +285,7 @@ services:
       - "${HOME}/Kometa:/config"
     extra_hosts:
       - 'host.docker.internal:host-gateway'
+    logging: *default-logging
 
   kometa-ui:
     image: "kometateam/quickstart:latest"
@@ -294,6 +305,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
+    logging: *default-logging
 
   kuma:
     image: "louislam/uptime-kuma:latest"
@@ -308,6 +320,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
+    logging: *default-logging
 
   mosquitto:
     image: "eclipse-mosquitto:latest"
@@ -327,6 +340,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
+    logging: *default-logging
 
   nodered:
     image: "nodered/node-red:latest"
@@ -369,6 +383,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 60s
+    logging: *default-logging
 
   seerr:
     image: "ghcr.io/seerr-team/seerr:latest"
@@ -388,6 +403,7 @@ services:
       timeout: 3s
       interval: 15s
       retries: 3
+    logging: *default-logging
 
   plex:
     image: "lscr.io/linuxserver/plex:latest"
@@ -417,6 +433,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 60s
+    logging: *default-logging
 
   prowlarr:
     image: "linuxserver/prowlarr:latest"
@@ -434,6 +451,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
+    logging: *default-logging
 
   profilarr:
     image: "ghcr.io/dictionarry-hub/profilarr:latest"
@@ -450,6 +468,7 @@ services:
       - "TZ=Europe/London"
     volumes:
       - "${HOME}/Profilarr:/config"
+    logging: *default-logging
 
   pulse:
     image: "ghcr.io/jleagle/pulse:main"
@@ -471,6 +490,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 15s
+    logging: *default-logging
 
   radarr:
     image: "lscr.io/linuxserver/radarr:latest"
@@ -494,6 +514,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
+    logging: *default-logging
 
   redis:
     image: "redis:7"
@@ -508,6 +529,7 @@ services:
       interval: 30s
       retries: 5
       timeout: 3s
+    logging: *default-logging
 
   sonarr:
     image: "lscr.io/linuxserver/sonarr:latest"
@@ -531,6 +553,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
+    logging: *default-logging
 
   syncthing:
     image: "lscr.io/linuxserver/syncthing:latest"
@@ -555,6 +578,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
+    logging: *default-logging
 
   traefik:
     image: "traefik:latest"
@@ -604,6 +628,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
+    logging: *default-logging
 
   tinyauth:
     image: "ghcr.io/tinyauthapp/tinyauth:latest"
@@ -627,6 +652,7 @@ services:
       timeout: 5s
       retries: 3
       start_period: 30s
+    logging: *default-logging
 
   unbound:
     image: "klutchell/unbound:latest"
@@ -645,3 +671,4 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
+    logging: *default-logging
