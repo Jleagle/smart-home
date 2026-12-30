@@ -379,7 +379,7 @@ services:
     environment:
       - "TZ=Europe/London"
       - "PORT=5055"
-      - "LOG_LEVEL=debug"
+      - "LOG_LEVEL=info"
     volumes:
       - "${HOME}/Overseerr:/app/config"
     healthcheck:
