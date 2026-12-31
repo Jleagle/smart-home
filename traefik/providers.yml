@@ -78,13 +78,6 @@ http:
         - "tinyauth"
       entryPoints:
         - "websecure"
-    ipmaze-route:
-      rule: "Host(`ipmaze.jimeagle.com`)"
-      service: "ipmaze-service"
-      middlewares:
-        - "tinyauth"
-      entryPoints:
-        - "websecure"
     kuma-route:
       rule: "Host(`kuma.jimeagle.com`)"
       service: "kuma-service"
@@ -213,10 +206,6 @@ http:
       loadBalancer:
         servers:
           - url: "http://infinidysk:3000"
-    ipmaze-service:
-      loadBalancer:
-        servers:
-          - url: "http://ipmaze:8000"
     kuma-service:
       loadBalancer:
         servers:

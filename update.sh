@@ -35,7 +35,6 @@ get_releases_url() {
 		frigate-share) echo "https://github.com/jleagle/frigate-share/commits/main" ;;
 		hass) echo "https://github.com/home-assistant/core/releases" ;;
 		infinidysk) echo "https://github.com/infinidysk/infinidysk/releases" ;;
-		ipmaze) echo "https://github.com/amaze-labs/IPMaze/releases" ;;
 		isponsorblocktv) echo "https://github.com/dmunozv04/iSponsorBlockTV/releases" ;;
 		kometa) echo "https://github.com/Kometa-Team/Kometa/releases" ;;
 		kometa-ui) echo "https://github.com/Kometa-Team/Quickstart/releases" ;;

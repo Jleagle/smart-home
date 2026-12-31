@@ -9,7 +9,6 @@ mkdir -p ~/FluentBit/State
 mkdir -p ~/Frigate
 mkdir -p ~/Hass
 mkdir -p ~/InfiniDysk
-mkdir -p ~/IPMaze
 mkdir -p ~/ISponsorBlockTV
 mkdir -p ~/Kometa
 mkdir -p ~/KometaUI
