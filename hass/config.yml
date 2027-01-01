@@ -1,6 +1,5 @@
 api:
 automation: !include automations.yaml
-cloud: # Needed for Smart Things
 counter:
 dhcp:
 diagnostics:
