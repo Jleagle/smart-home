@@ -23,8 +23,11 @@ recorder:
       - update
     entity_globs:
       - sensor.*_device_temperature
+      - sensor.*_rssi
       - sensor.*_signal_level
+      - sensor.*_tide
       - sensor.*_wifi_signal*
+      - sensor.tado_ce_hub_*
       - switch.adaptive_lighting_*
 #map:
 #media_source:
