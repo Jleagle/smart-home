@@ -16,6 +16,7 @@ module.exports = {
 
     editorTheme: {
         theme: "dark-scroll",
+        tours: false,
         projects: {
             enabled: true,
         },
