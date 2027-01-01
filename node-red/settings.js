@@ -20,4 +20,6 @@ module.exports = {
             enabled: true,
         },
     },
+
+    nodeMessageBufferMaxLength: 1000,
 };
